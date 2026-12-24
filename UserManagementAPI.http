@@ -1,0 +1,28 @@
+@host = http://localhost:5050
+
+### List users
+GET {{host}}/api/users
+
+### Create a user
+POST {{host}}/api/users
+Content-Type: application/json
+
+{"name":"Ayesha Khan","email":"ayesha@example.com","age":22}
+
+### Get user (after create)
+GET {{host}}/api/users/1
+
+### Update user
+PUT {{host}}/api/users/1
+Content-Type: application/json
+
+{"name":"Ayesha K.","email":"ayesha@example.com","age":23}
+
+### Delete user
+DELETE {{host}}/api/users/1
+
+### Invalid data example (expect 400)
+POST {{host}}/api/users
+Content-Type: application/json
+
+{"name":"A","email":"not-an-email","age":0}
